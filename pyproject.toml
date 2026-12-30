@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harbor-cities-lab"
+version = "0.2.0"
+description = "Original resource drafting and reproducible multi-agent strategy simulations"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Juan Manuel Lombardi"}]
+
+[project.scripts]
+harbor-cities = "harbor_cities.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff"]
+docs = ["sphinx", "sphinx-rtd-theme"]
+examples = ["matplotlib>=3.7", "numpy>=1.24", "Pillow>=10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"main.py" = ["E402"]
